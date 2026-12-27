@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Produksi Energi Terbarukan ASEAN 2000–2024</title>
+  <meta name="description" content="Visualisasi produksi listrik dari energi terbarukan di 11 negara ASEAN tahun 2000–2024 dengan Chart.js.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23123a44'/><path d='M18 4 7 18h7l-2 10 12-15h-7z' fill='%23ffc933'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="kepala">
+    <div class="wadah">
+      <h1>Dashboard Produksi Energi Terbarukan ASEAN 2000–2024</h1>
+      <p class="temuan" id="temuan" aria-live="polite"></p>
+
+      <form class="kontrol" id="kontrol">
+        <div class="isian">
+          <label for="negara">Wilayah</label>
+          <select id="negara"></select>
+        </div>
+        <div class="isian isian-tahun">
+          <label for="tahun">Tahun <output id="tahun-teks" for="tahun">2024</output></label>
+          <input type="range" id="tahun" min="2000" max="2024" step="1" value="2024">
+          <div class="skala" aria-hidden="true"><span>2000</span><span>2006</span><span>2012</span><span>2018</span><span>2024</span></div>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main class="wadah">
+
+    <dl class="ringkasan" id="ringkasan"></dl>
+
+    <div class="baris-chart">
+      <section class="panel" aria-labelledby="judul-line">
+        <h2 id="judul-line"></h2>
+        <p class="keterangan" id="ket-line"></p>
+        <div class="kanvas kanvas-line" id="wadah-line"><canvas id="chart-line" role="img"></canvas></div>
+      </section>
+
+      <section class="panel" aria-labelledby="judul-pie">
+        <h2 id="judul-pie"></h2>
+        <p class="keterangan" id="ket-pie"></p>
+        <div class="kanvas kanvas-pie" id="wadah-pie"><canvas id="chart-pie" role="img"></canvas></div>
+        <ul class="legenda" id="legenda-pie"></ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="judul-bar">
+      <div class="kepala-panel">
+        <div>
+          <h2 id="judul-bar"></h2>
+          <p class="keterangan" id="ket-bar"></p>
+        </div>
+        <div class="isian">
+          <label for="ukuran">Bandingkan berdasarkan</label>
+          <select id="ukuran"></select>
+        </div>
+      </div>
+      <div class="kanvas kanvas-bar"><canvas id="chart-bar" role="img"></canvas></div>
+    </section>
+
+    <details class="tabel">
+      <summary>Lihat angka lengkap dalam tabel</summary>
+      <div class="gulir" tabindex="0" role="region" aria-label="Tabel produksi energi terbarukan ASEAN">
+        <table>
+          <caption id="judul-tabel"></caption>
+          <thead id="kepala-tabel"></thead>
+          <tbody id="isi-tabel"></tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <p>Sumber data: <a href="https://github.com/owid/energy-data">Energy Data, Our World in Data</a> (CC BY 4.0), yang mengolah data Ember dan Energy Institute. Angka yang ditampilkan adalah listrik yang dihasilkan dari energi terbarukan, belum termasuk energi terbarukan untuk panas dan transportasi. Data Timor-Leste tersedia mulai 2003.</p>
+      <p>1 TWh sama dengan 1 miliar kWh. Dibuat oleh Luthfi Adi Harianto (2311102172).</p>
+    </div>
+  </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
